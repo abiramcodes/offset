@@ -5,7 +5,6 @@ import { CanvasStageComponent } from './components/canvas-stage/canvas-stage.com
 import { ControlPanelComponent } from './components/control-panel/control-panel.component';
 import { PresetBarComponent } from './components/preset-bar/preset-bar.component';
 import { EditorStore } from '../../core/state/editor.store';
-import { UrlStateService } from '../../core/services/url-state.service';
 
 /** Single-file editor shell: mode left, canvas center, templates right. */
 @Component({
@@ -46,7 +45,6 @@ import { UrlStateService } from '../../core/services/url-state.service';
 })
 export class EditorComponent implements OnInit, OnDestroy {
   protected readonly store = inject(EditorStore);
-  private readonly urlState = inject(UrlStateService);
 
   private readonly onPaste = (ev: ClipboardEvent) => {
     const item = Array.from(ev.clipboardData?.items ?? []).find((i) => i.type.startsWith('image/'));
@@ -58,7 +56,6 @@ export class EditorComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
-    this.urlState.hydrate(this.store); // shared ?p= recipe wins over saved prefs
     void this.store.ensureSample();
     window.addEventListener('paste', this.onPaste);
   }

@@ -47,7 +47,7 @@ const MODE_ORDER: Array<{ mode: FilterMode; label: string }> = [
                   @for (p of g.presets; track p.id) {
                     <button
                       type="button"
-                      class="card"
+                      class="card" [class.active]="store.activePresetName() === p.name" [class.dim]="!!query() && store.activePresetName() && store.activePresetName() !== p.name"
                       (click)="store.applyPreset(p)"
                       [attr.aria-label]="'Apply preset ' + p.name"
                       [title]="p.description"
@@ -95,6 +95,8 @@ const MODE_ORDER: Array<{ mode: FilterMode; label: string }> = [
       padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere;
     }
     .card:hover { border-color: #f5f5f4; background: #232328; }
+    .card.active { border: 2px solid #f5f5f4; background: #2a2a30; }
+    .card.dim { opacity: 0.6; }
     .thumb { width: 100%; height: 56px; object-fit: cover; border-radius: 6px; display: block; }
     .thumb-empty { background: repeating-conic-gradient(#2f2f35 0% 25%, #232328 0% 50%) 50% / 12px 12px; }
     .name { font-size: 13px; font-weight: 650; }

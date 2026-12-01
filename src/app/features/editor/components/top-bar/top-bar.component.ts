@@ -6,7 +6,6 @@ import { Switch, SwitchThumb } from '@ui-sdk/angular/switch';
 import { Field, FieldLabel } from '@ui-sdk/angular/field';
 import { useShortcutHint } from '@ui-sdk/angular/shortcuts';
 import { EditorStore } from '../../../../core/state/editor.store';
-import { UrlStateService } from '../../../../core/services/url-state.service';
 
 /** Single-file top bar: upload + export + copy. */
 @Component({
@@ -47,7 +46,6 @@ import { UrlStateService } from '../../../../core/services/url-state.service';
           (change)="onFile($any($event.target))"
         />
         <button uiButton type="button" class="btn" (click)="store.randomize()" title="Random filter for quick exploration" aria-label="Randomize filter">Random</button>
-        <button uiButton type="button" class="btn" (click)="urlState.copyLink(store)" title="Copy a shareable link to this exact look" aria-label="Copy recipe link">Link</button>
         <button uiButton type="button" class="btn" (click)="store.exportImage('png')" [disabled]="store.isProcessing() || !store.originalBitmap()">PNG</button>
         <button uiButton type="button" class="btn" (click)="store.exportImage('jpg')" [disabled]="store.isProcessing() || !store.originalBitmap()">JPG</button>
         <button uiButton type="button" class="btn" (click)="store.copyImage()" [disabled]="store.isProcessing() || !store.originalBitmap()" aria-label="Copy image to clipboard">Copy</button>
@@ -112,7 +110,6 @@ import { UrlStateService } from '../../../../core/services/url-state.service';
 })
 export class TopBarComponent {
   readonly store = inject(EditorStore);
-  protected readonly urlState = inject(UrlStateService);
   readonly undoHint = useShortcutHint('mod+z');
   readonly redoHint = useShortcutHint('mod+shift+z');
   readonly fileInputEl = viewChild<ElementRef<HTMLInputElement>>('fileInput');

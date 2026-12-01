@@ -346,6 +346,7 @@ export class EditorStore {
     return this.glassConfig();
   }
 
+
   configOf(mode: FilterMode):
     | AdjustConfig
     | HalftoneConfig
@@ -369,29 +370,6 @@ export class EditorStore {
     if (mode === 'engraving') return this.engravingConfig();
     if (mode === 'gravure') return this.gravureConfig();
     return this.glassConfig();
-  }
-
-  /** Apply a shared recipe payload (URL `?p=`), validated by UrlStateService. */
-  applyRecipe(payload: { mode: FilterMode; config: Record<string, unknown>; name?: string }) {
-    this.pushHistory(true);
-    this.historySuspended = true;
-    this.activeMode.set(payload.mode);
-    const c = payload.config as Record<string, unknown>;
-    const put = <K extends FilterMode>(mode: K) => {
-      if (payload.mode === mode) {
-        const sig = {
-          adjust: this.adjustConfig, halftone: this.halftoneConfig, risograph: this.risographConfig,
-          grain: this.grainConfig, dither: this.ditherConfig, xerox: this.xeroxConfig,
-          ascii: this.asciiConfig, chromatic: this.chromaticConfig, glass: this.glassConfig,
-          engraving: this.engravingConfig, gravure: this.gravureConfig,
-        }[mode];
-        sig.set({ ...sig(), ...c } as never);
-      }
-    };
-    (['adjust', 'halftone', 'risograph', 'grain', 'dither', 'xerox', 'ascii', 'chromatic', 'glass', 'engraving', 'gravure'] as FilterMode[]).forEach(put);
-    if (payload.name) this.activePresetName.set(payload.name);
-    this.historySuspended = false;
-    this.lastConfigPush = 0;
   }
 
   applyPreset(preset: Preset) {

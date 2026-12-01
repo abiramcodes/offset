@@ -118,7 +118,7 @@ import { EditorStore } from '../../../../core/state/editor.store';
     </section>
   `,
   styles: [`
-    .stage { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
+    .stage { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; flex: 1; }
     .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .zoom-group { display: flex; gap: 6px; align-items: center; }
     .mini { font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #333338; background: #1e1e22; color: #ececf1; cursor: pointer; }
@@ -128,7 +128,7 @@ import { EditorStore } from '../../../../core/state/editor.store';
     .loader-pill { background: rgba(20,20,22,0.88); border: 1px solid #3a3a40; border-radius: 999px; padding: 8px 16px; font-size: 13px; color: #ececf1; }
     .dims { margin-left: auto; font-size: 12px; color: #9a97a3; }
     .viewport {
-      position: relative; flex: 1; min-height: 560px; height: calc(100vh - 170px);
+      position: relative; flex: 1; min-height: 300px; height: 100%;
       border: 1px solid #2a2a2f; border-radius: 14px; overflow: auto;
       background: #121214;
       background-image: radial-gradient(circle, #242428 1px, transparent 1px);
@@ -146,11 +146,12 @@ import { EditorStore } from '../../../../core/state/editor.store';
     .crop-actions { display: flex; gap: 6px; }
     .mini.primary { background: #f5f5f4; color: #111114; border-color: #f5f5f4; font-weight: 650; }
     .cropper { display: block; flex: 1; min-height: 0; width: 100%; max-width: none; border: 1px solid #2a2a2f; border-radius: 14px; overflow: hidden; background: #121214; }
-    .crop-viewport { position: relative; overflow: hidden; width: 100%; height: 100%; min-height: 560px; max-height: calc(100vh - 240px); background: #0a0a0c; }
+    .crop-viewport { position: relative; overflow: hidden; width: 100%; height: 100%; min-height: 300px; background: #0a0a0c; }
     .crop-selection { position: absolute; border: 2px solid #f5f5f4; box-shadow: 0 0 0 9999px rgba(0,0,0,0.55); cursor: move; }
     .crop-grid { position: absolute; inset: 0; display: none; background: repeating-linear-gradient(to right, transparent 0, transparent calc(33.33% - 1px), rgba(255,255,255,0.35) calc(33.33% - 1px), rgba(255,255,255,0.35) 33.33%, transparent 33.33%, transparent 66.66%, rgba(255,255,255,0.35) 66.66%, rgba(255,255,255,0.35) calc(66.66% + 1px), transparent calc(66.66% + 1px)), repeating-linear-gradient(to bottom, transparent 0, transparent calc(33.33% - 1px), rgba(255,255,255,0.35) calc(33.33% - 1px), rgba(255,255,255,0.35) 33.33%, transparent 33.33%, transparent 66.66%, rgba(255,255,255,0.35) 66.66%, rgba(255,255,255,0.35) calc(66.66% + 1px), transparent calc(66.66% + 1px)); }
     [data-dragging="true"] .crop-grid { display: block; }
-    .crop-handle { width: 18px; height: 18px; border-radius: 50%; background: #f5f5f4; border: 2px solid #111114; translate: -50% -50%; cursor: grab; }
+    .crop-handle:active { cursor: grabbing; background: #c9c6d4; }
+    .crop-handle { width: 24px; height: 24px; border-radius: 50%; background: #f5f5f4; border: 2px solid #111114; translate: -50% -50%; cursor: grab; }
     .hint { margin: 0; font-size: 12px; color: #6b6459; }
     .wipe-wrap { position: relative; line-height: 0; cursor: ew-resize; touch-action: none; }
     .wipe-base { display: block; }
