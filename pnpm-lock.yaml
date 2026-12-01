@@ -184,6 +184,12 @@ importers:
       '@angular/router':
         specifier: ^22.2.0
         version: 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@ui-sdk/angular':
+        specifier: 0.1.0-beta.23
+        version: 0.1.0-beta.23(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.20)
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.20
+        version: 0.1.0-beta.20
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -1577,6 +1583,15 @@ packages:
 
   '@types/jsesc@2.5.1':
     resolution: {integrity: sha512-9VN+6yxLOPLOav+7PwjZbxiID2bVaeq0ED4qSQmdQTdjnXJSaCVKTR58t15oqH1H5t8Ng2ZX1SabJVoN9Q34bw==}
+
+  '@ui-sdk/angular@0.1.0-beta.23':
+    resolution: {integrity: sha512-CrJzqN/IR2IZ4rUlbY98g3Q32IuBktD9YoK/qZ+Xbd1DLawkfAcYQnPspsgHGh64ozX1F0GUhZ+YLwtt1z/c3g==}
+    peerDependencies:
+      '@angular/core': ^21.0.0 || ^22.0.0
+      '@ui-sdk/core': ^0.1.0-beta.23
+
+  '@ui-sdk/core@0.1.0-beta.20':
+    resolution: {integrity: sha512-LuC5Ks+chWV5vEpjZFPWsYVnngIkZQFUC3HHGNVdRQyLVKfSZv/Hd7zotzRa0pnoN2BWcNk33ipe2G7dZYzZxg==}
 
   '@vitejs/plugin-basic-ssl@2.3.0':
     resolution: {integrity: sha512-bdyo8rB3NnQbikdMpHaML9Z1OZPBu6fFOBo+OtxsBlvMJtysWskmBcnbIDhUqgC8tcxNv/a+BcV5U+2nQMm1OQ==}
@@ -3665,6 +3680,13 @@ snapshots:
   '@types/gensync@1.0.5': {}
 
   '@types/jsesc@2.5.1': {}
+
+  '@ui-sdk/angular@0.1.0-beta.23(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.20)':
+    dependencies:
+      '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
+      '@ui-sdk/core': 0.1.0-beta.20
+
+  '@ui-sdk/core@0.1.0-beta.20': {}
 
   '@vitejs/plugin-basic-ssl@2.3.0(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))':
     dependencies:
